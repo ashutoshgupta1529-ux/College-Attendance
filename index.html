@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AttendX — College Attendance & Marks Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">AttendX</span>
+          <span class="brand-sub" id="sidebar-semester">Semester 4</span>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="9" rx="1"/>
+            <rect x="14" y="3" width="7" height="5" rx="1"/>
+            <rect x="14" y="12" width="7" height="9" rx="1"/>
+            <rect x="3" y="16" width="7" height="5" rx="1"/>
+          </svg>
+          <span>Dashboard</span>
+        </button>
+
+        <button class="nav-item" data-view="subjects">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+          <span>Subjects</span>
+          <span class="nav-badge" id="nav-subject-count">0</span>
+        </button>
+
+        <button class="nav-item" data-view="attendance">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+            <path d="m9 16 2 2 4-4"/>
+          </svg>
+          <span>Attendance Log</span>
+        </button>
+
+        <button class="nav-item" data-view="marks">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3v18h18"/>
+            <path d="m19 9-5 5-4-4-3 3"/>
+          </svg>
+          <span>Marks & Grades</span>
+        </button>
+
+        <button class="nav-item" data-view="settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="profile-card">
+          <div class="avatar" id="sidebar-avatar">S</div>
+          <div class="profile-meta">
+            <div class="profile-name" id="sidebar-student-name">Student</div>
+            <div class="profile-roll" id="sidebar-roll">Target: 75%</div>
+          </div>
+        </div>
+        <button class="icon-btn" id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <div>
+            <h1 class="page-title" id="page-title">Dashboard</h1>
+            <p class="page-subtitle" id="page-subtitle">Track classes, attendance target, and exam marks</p>
+          </div>
+        </div>
+
+        <div class="topbar-meta" aria-label="Session summary">
+          <span class="header-pill" id="header-date-pill">Today</span>
+          <span class="header-pill header-pill-accent" id="header-attendance-pill">Attendance: —</span>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="icon-btn header-theme-btn" id="header-theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">
+            <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/>
+              <line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/>
+              <line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+          </button>
+          <button class="btn btn-secondary" id="quick-add-mark-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Add Marks</span>
+          </button>
+          <button class="btn btn-primary" id="quick-add-subject-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Add Subject</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- DASHBOARD VIEW -->
+        <section class="view active" id="view-dashboard">
+          <!-- 1. Welcome Hero Banner & Semester Progress -->
+          <div class="hero-banner" id="dashboard-hero"></div>
+
+          <!-- Smart Attendance Alert Strip -->
+          <div class="alert-strip-wrap" id="dashboard-alerts"></div>
+
+          <div class="stats-grid" id="dashboard-stats"></div>
+
+          <!-- 2. Today's Timetable & 5. Upcoming Exams/Deadlines -->
+          <div class="dashboard-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Today's Timetable</h2>
+                  <p class="card-desc" id="timetable-day-desc">Your scheduled lectures &amp; quick mark</p>
+                </div>
+                <div class="header-inline-actions">
+                  <select id="timetable-day-select" class="input input-sm" aria-label="Select weekday">
+                    <option value="1">Mon</option>
+                    <option value="2">Tue</option>
+                    <option value="3">Wed</option>
+                    <option value="4">Thu</option>
+                    <option value="5">Fri</option>
+                    <option value="6">Sat</option>
+                  </select>
+                  <button class="btn btn-primary btn-sm" id="add-timetable-btn">+ Class</button>
+                </div>
+              </div>
+              <div id="dashboard-timetable" class="timetable-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Upcoming Exams &amp; Deadlines</h2>
+                  <p class="card-desc">Track quizzes, mid-sems, and submissions</p>
+                </div>
+                <button class="btn btn-secondary btn-sm" id="add-deadline-btn">+ Add</button>
+              </div>
+              <div id="dashboard-deadlines" class="deadlines-list"></div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Subject Attendance Overview</h2>
+                  <p class="card-desc">Compare each subject against your target percentage</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" data-goto="subjects">Manage all</button>
+              </div>
+              <div id="dashboard-subject-chart" class="chart-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Overall Attendance Ring</h2>
+                  <p class="card-desc" id="overall-ring-desc">All active subjects combined</p>
+                </div>
+              </div>
+              <div class="ring-container" id="dashboard-ring"></div>
+            </div>
+          </div>
+
+          <!-- 3. Attendance Streak Heatmap & 4. What-If Calculator -->
+          <div class="dashboard-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Attendance Activity Heatmap</h2>
+                  <p class="card-desc" id="heatmap-streak-desc">Last 12 weeks consistency tracker</p>
+                </div>
+                <div class="streak-pill" id="streak-pill">0 day streak</div>
+              </div>
+              <div id="dashboard-heatmap" class="heatmap-wrap"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">What-If Bunk Calculator</h2>
+                  <p class="card-desc">Simulate attending or skipping upcoming classes</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" id="whatif-reset-btn">Reset</button>
+              </div>
+              <div id="dashboard-whatif" class="whatif-box"></div>
+            </div>
+          </div>
+
+          <!-- 7. Quick Mark Today (with All Present & Undo) + 6. Visual Marks Chart -->
+          <div class="dashboard-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Quick Mark Today</h2>
+                  <p class="card-desc" id="today-date-label">Mark Present, Absent, or Cancelled</p>
+                </div>
+                <div class="header-inline-actions">
+                  <input type="date" id="quick-mark-date" class="input input-sm date-input-compact" aria-label="Attendance date" />
+                  <button class="btn btn-secondary btn-sm" id="quick-undo-btn" title="Undo last quick mark" disabled>Undo</button>
+                  <button class="btn btn-primary btn-sm" id="quick-all-present-btn">All Present</button>
+                </div>
+              </div>
+              <div id="quick-mark-list" class="quick-mark-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Marks Comparison Chart</h2>
+                  <p class="card-desc">Subject-wise score % &amp; grade snapshot</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" data-goto="marks">View marks</button>
+              </div>
+              <div id="dashboard-marks-chart" class="marks-bar-chart"></div>
+              <div id="dashboard-marks-snapshot" class="marks-snapshot mt-14"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SUBJECTS VIEW -->
+        <section class="view" id="view-subjects">
+          <div class="toolbar">
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="subject-search" placeholder="Search subjects by name, code, or professor..." />
+            </div>
+            <div class="filter-pills" id="subject-filter-pills">
+              <button class="pill active" data-filter="all">All</button>
+              <button class="pill" data-filter="safe">Safe</button>
+              <button class="pill" data-filter="warning">Near Target</button>
+              <button class="pill" data-filter="danger">Low (&lt; Target)</button>
+            </div>
+          </div>
+          <div class="subjects-grid" id="subjects-grid"></div>
+        </section>
+
+        <!-- ATTENDANCE LOG VIEW -->
+        <section class="view" id="view-attendance">
+          <div class="card mb-20">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Record Attendance Entry</h2>
+                <p class="card-desc">Log a class as Present, Absent, or Cancelled for any date</p>
+              </div>
+            </div>
+            <form id="attendance-entry-form" class="inline-form">
+              <div class="form-field">
+                <label for="att-date">Date</label>
+                <input type="date" id="att-date" class="input" required />
+              </div>
+              <div class="form-field">
+                <label for="att-subject">Subject</label>
+                <select id="att-subject" class="input" required></select>
+              </div>
+              <div class="form-field">
+                <label for="att-status">Status</label>
+                <select id="att-status" class="input" required>
+                  <option value="present">Present</option>
+                  <option value="absent">Absent</option>
+                  <option value="cancelled">Cancelled / Holiday</option>
+                </select>
+              </div>
+              <div class="form-field flex-grow">
+                <label for="att-note">Note (optional)</label>
+                <input type="text" id="att-note" class="input" placeholder="e.g., Lab session, guest lecture" />
+              </div>
+              <div class="form-field form-field-btn">
+                <button type="submit" class="btn btn-primary">Save Entry</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Attendance History</h2>
+                <p class="card-desc" id="history-count-label">0 entries</p>
+              </div>
+              <div class="table-filters">
+                <select id="history-subject-filter" class="input input-sm">
+                  <option value="all">All Subjects</option>
+                </select>
+                <select id="history-status-filter" class="input input-sm">
+                  <option value="all">All Statuses</option>
+                  <option value="present">Present</option>
+                  <option value="absent">Absent</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
+                <button class="btn btn-secondary btn-sm" id="export-attendance-csv">Export CSV</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Subject</th>
+                    <th>Status</th>
+                    <th>Note</th>
+                    <th class="text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="attendance-history-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- MARKS VIEW -->
+        <section class="view" id="view-marks">
+          <div class="stats-grid" id="marks-summary-stats"></div>
+
+          <div class="card mb-20">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Subject Performance Summary</h2>
+                <p class="card-desc">Total marks scored, percentage, and estimated grade</p>
+              </div>
+              <button class="btn btn-primary btn-sm" id="marks-view-add-btn">+ Add Exam Marks</button>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Subject</th>
+                    <th>Exams Logged</th>
+                    <th>Marks Scored</th>
+                    <th>Percentage</th>
+                    <th>Grade</th>
+                    <th>Progress</th>
+                  </tr>
+                </thead>
+                <tbody id="marks-subject-summary-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">All Exam &amp; Assessment Marks</h2>
+                <p class="card-desc" id="marks-entry-count">0 entries</p>
+              </div>
+              <div class="table-filters">
+                <select id="marks-subject-filter" class="input input-sm">
+                  <option value="all">All Subjects</option>
+                </select>
+                <select id="marks-type-filter" class="input input-sm">
+                  <option value="all">All Types</option>
+                  <option value="Internal">Internal</option>
+                  <option value="Mid-Sem">Mid-Sem</option>
+                  <option value="End-Sem">End-Sem</option>
+                  <option value="Quiz">Quiz</option>
+                  <option value="Assignment">Assignment</option>
+                  <option value="Lab / Practical">Lab / Practical</option>
+                </select>
+                <button class="btn btn-secondary btn-sm" id="export-marks-csv">Export CSV</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Exam / Title</th>
+                    <th>Subject</th>
+                    <th>Type</th>
+                    <th>Date</th>
+                    <th>Score</th>
+                    <th>Percentage</th>
+                    <th class="text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="marks-list-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SETTINGS VIEW -->
+        <section class="view" id="view-settings">
+          <div class="settings-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Student Profile &amp; Target</h2>
+                  <p class="card-desc">Customize your default college attendance threshold</p>
+                </div>
+              </div>
+              <form id="settings-form" class="stack-form">
+                <div class="form-field">
+                  <label for="setting-name">Student Name</label>
+                  <input type="text" id="setting-name" class="input" placeholder="Your name" />
+                </div>
+                <div class="form-field">
+                  <label for="setting-college">College / University Name</label>
+                  <input type="text" id="setting-college" class="input" placeholder="e.g., National Institute of Technology" />
+                </div>
+                <div class="form-row">
+                  <div class="form-field">
+                    <label for="setting-roll">Roll No. / ID</label>
+                    <input type="text" id="setting-roll" class="input" placeholder="e.g., CS2024-042" />
+                  </div>
+                  <div class="form-field">
+                    <label for="setting-semester">Semester</label>
+                    <input type="text" id="setting-semester" class="input" placeholder="e.g., Semester 4" />
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-field">
+                    <label for="setting-week">Current Week</label>
+                    <input type="number" id="setting-week" class="input" min="1" max="52" step="1" />
+                  </div>
+                  <div class="form-field">
+                    <label for="setting-total-weeks">Total Semester Weeks</label>
+                    <input type="number" id="setting-total-weeks" class="input" min="1" max="52" step="1" />
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="setting-target">Default Minimum Attendance (%)</label>
+                  <input type="number" id="setting-target" class="input" min="1" max="100" step="1" required />
+                  <small class="help-text">Most colleges require 75% (some require 80% or 85%). Warning shows within +5% above target.</small>
+                </div>
+                <button type="submit" class="btn btn-primary align-start">Save Settings</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Data &amp; Backup</h2>
+                  <p class="card-desc">All data is stored locally in your browser (localStorage)</p>
+                </div>
+              </div>
+              <div class="data-actions">
+                <div class="data-action-row">
+                  <div>
+                    <div class="data-action-title">Export Full Backup (JSON)</div>
+                    <div class="data-action-desc">Download all subjects, attendance logs, and marks</div>
+                  </div>
+                  <button class="btn btn-secondary" id="export-json-btn">Export JSON</button>
+                </div>
+                <div class="data-action-row">
+                  <div>
+                    <div class="data-action-title">Import Backup (JSON)</div>
+                    <div class="data-action-desc">Restore data from a previously exported file</div>
+                  </div>
+                  <label class="btn btn-secondary file-label">
+                    Import JSON
+                    <input type="file" id="import-json-input" accept="application/json,.json" hidden />
+                  </label>
+                </div>
+                <div class="data-action-row">
+                  <div>
+                    <div class="data-action-title">Load Sample College Data</div>
+                    <div class="data-action-desc">Replace current data with example subjects, attendance, and marks</div>
+                  </div>
+                  <button class="btn btn-secondary" id="load-sample-btn">Load Sample</button>
+                </div>
+                <div class="data-action-row danger-row">
+                  <div>
+                    <div class="data-action-title">Reset All Data</div>
+                    <div class="data-action-desc">Permanently clear all subjects, logs, and marks</div>
+                  </div>
+                  <button class="btn btn-danger" id="reset-all-btn">Clear Everything</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Site Footer -->
+      <footer class="site-footer" aria-label="Site footer">
+        <div class="footer-inner">
+          <div class="footer-brand">
+            <div class="footer-logo" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+              </svg>
+            </div>
+            <div>
+              <div class="footer-name">AttendX</div>
+              <div class="footer-tagline">College Attendance &amp; Marks Tracker</div>
+            </div>
+          </div>
+
+          <nav class="footer-links" aria-label="Footer navigation">
+            <button type="button" class="footer-link" data-goto="dashboard">Dashboard</button>
+            <button type="button" class="footer-link" data-goto="subjects">Subjects</button>
+            <button type="button" class="footer-link" data-goto="attendance">Attendance Log</button>
+            <button type="button" class="footer-link" data-goto="marks">Marks &amp; Grades</button>
+            <button type="button" class="footer-link" data-goto="settings">Settings</button>
+          </nav>
+
+          <div class="footer-meta">
+            <span class="footer-status"><span class="status-dot"></span>Saved locally</span>
+            <span class="footer-copy" id="footer-copy">&copy; 2026 AttendX · Semester 4</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Sidebar overlay for mobile -->
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <!-- Subject Modal -->
+  <div class="modal-backdrop" id="subject-modal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="subject-modal-title">
+      <div class="modal-header">
+        <h3 id="subject-modal-title">Add Subject</h3>
+        <button class="icon-btn modal-close" data-close-modal="subject-modal" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="subject-form" class="stack-form">
+        <input type="hidden" id="subject-id" />
+        <div class="form-field">
+          <label for="subject-name">Subject Name *</label>
+          <input type="text" id="subject-name" class="input" placeholder="e.g., Data Structures & Algorithms" required />
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="subject-code">Subject Code</label>
+            <input type="text" id="subject-code" class="input" placeholder="e.g., CS201" />
+          </div>
+          <div class="form-field">
+            <label for="subject-credits">Credits</label>
+            <input type="number" id="subject-credits" class="input" min="0" max="10" step="0.5" value="3" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="subject-prof">Professor / Faculty</label>
+            <input type="text" id="subject-prof" class="input" placeholder="e.g., Dr. Sharma" />
+          </div>
+          <div class="form-field">
+            <label for="subject-target">Target Attendance (%)</label>
+            <input type="number" id="subject-target" class="input" min="1" max="100" step="1" placeholder="Default (75)" />
+          </div>
+        </div>
+        <div class="form-field">
+          <label>Color Tag</label>
+          <div class="color-picker" id="subject-color-picker">
+            <button type="button" class="color-dot active" data-color="#3B82F6" style="background:#3B82F6" aria-label="Blue"></button>
+            <button type="button" class="color-dot" data-color="#0EA5E9" style="background:#0EA5E9" aria-label="Sky"></button>
+            <button type="button" class="color-dot" data-color="#10B981" style="background:#10B981" aria-label="Emerald"></button>
+            <button type="button" class="color-dot" data-color="#F59E0B" style="background:#F59E0B" aria-label="Amber"></button>
+            <button type="button" class="color-dot" data-color="#EF4444" style="background:#EF4444" aria-label="Rose"></button>
+            <button type="button" class="color-dot" data-color="#8B5CF6" style="background:#8B5CF6" aria-label="Violet"></button>
+            <button type="button" class="color-dot" data-color="#EC4899" style="background:#EC4899" aria-label="Pink"></button>
+            <button type="button" class="color-dot" data-color="#14B8A6" style="background:#14B8A6" aria-label="Teal"></button>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="subject-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="subject-save-btn">Save Subject</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Mark Modal -->
+  <div class="modal-backdrop" id="mark-modal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mark-modal-title">
+      <div class="modal-header">
+        <h3 id="mark-modal-title">Add Exam Marks</h3>
+        <button class="icon-btn modal-close" data-close-modal="mark-modal" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="mark-form" class="stack-form">
+        <input type="hidden" id="mark-id" />
+        <div class="form-field">
+          <label for="mark-subject">Subject *</label>
+          <select id="mark-subject" class="input" required></select>
+        </div>
+        <div class="form-field">
+          <label for="mark-title">Exam / Assessment Name *</label>
+          <input type="text" id="mark-title" class="input" placeholder="e.g., Mid-Semester Exam" required />
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="mark-type">Type</label>
+            <select id="mark-type" class="input">
+              <option value="Internal">Internal</option>
+              <option value="Mid-Sem">Mid-Sem</option>
+              <option value="End-Sem">End-Sem</option>
+              <option value="Quiz">Quiz</option>
+              <option value="Assignment">Assignment</option>
+              <option value="Lab / Practical">Lab / Practical</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="mark-date">Date</label>
+            <input type="date" id="mark-date" class="input" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="mark-scored">Marks Obtained *</label>
+            <input type="number" id="mark-scored" class="input" min="0" step="0.5" placeholder="e.g., 42" required />
+          </div>
+          <div class="form-field">
+            <label for="mark-max">Maximum Marks *</label>
+            <input type="number" id="mark-max" class="input" min="1" step="0.5" placeholder="e.g., 50" required />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="mark-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="mark-save-btn">Save Marks</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Timetable Slot Modal -->
+  <div class="modal-backdrop" id="timetable-modal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="timetable-modal-title">
+      <div class="modal-header">
+        <h3 id="timetable-modal-title">Add Timetable Class</h3>
+        <button class="icon-btn modal-close" data-close-modal="timetable-modal" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="timetable-form" class="stack-form">
+        <div class="form-field">
+          <label for="tt-subject">Subject *</label>
+          <select id="tt-subject" class="input" required></select>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="tt-day">Day *</label>
+            <select id="tt-day" class="input" required>
+              <option value="1">Monday</option>
+              <option value="2">Tuesday</option>
+              <option value="3">Wednesday</option>
+              <option value="4">Thursday</option>
+              <option value="5">Friday</option>
+              <option value="6">Saturday</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="tt-room">Room / Lab</label>
+            <input type="text" id="tt-room" class="input" placeholder="e.g., LH-204" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="tt-start">Start Time *</label>
+            <input type="time" id="tt-start" class="input" value="09:00" required />
+          </div>
+          <div class="form-field">
+            <label for="tt-end">End Time *</label>
+            <input type="time" id="tt-end" class="input" value="10:00" required />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="timetable-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Class</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Deadline / Upcoming Exam Modal -->
+  <div class="modal-backdrop" id="deadline-modal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="deadline-modal-title">
+      <div class="modal-header">
+        <h3 id="deadline-modal-title">Add Upcoming Exam / Deadline</h3>
+        <button class="icon-btn modal-close" data-close-modal="deadline-modal" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="deadline-form" class="stack-form">
+        <div class="form-field">
+          <label for="dl-title">Title *</label>
+          <input type="text" id="dl-title" class="input" placeholder="e.g., OS End-Sem Exam" required />
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="dl-subject">Subject *</label>
+            <select id="dl-subject" class="input" required></select>
+          </div>
+          <div class="form-field">
+            <label for="dl-type">Type</label>
+            <select id="dl-type" class="input">
+              <option value="Exam">Exam</option>
+              <option value="Quiz">Quiz</option>
+              <option value="Assignment">Assignment</option>
+              <option value="Lab">Lab</option>
+              <option value="Project">Project</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="dl-date">Due Date *</label>
+          <input type="date" id="dl-date" class="input" required />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="deadline-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Deadline</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div class="modal-backdrop" id="confirm-modal" aria-hidden="true">
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+      <div class="modal-header">
+        <h3 id="confirm-modal-title">Confirm Action</h3>
+        <button class="icon-btn modal-close" data-close-modal="confirm-modal" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <p class="confirm-text" id="confirm-modal-message">Are you sure?</p>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="confirm-modal">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirm-modal-ok">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
